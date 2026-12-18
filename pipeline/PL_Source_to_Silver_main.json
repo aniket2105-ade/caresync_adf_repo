@@ -53,6 +53,8 @@
 						{
 							"name": "Ingest from source to silver",
 							"type": "ExecutePipeline",
+							"state": "Inactive",
+							"onInactiveMarkAs": "Failed",
 							"dependsOn": [
 								{
 									"activity": "Insert In progress status",
@@ -104,7 +106,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log (adf_run_id, table_id, stage, status, start_time) \nVALUES(@{pipeline().parameters.adf_run_id},@{item().table_id},'Source_To_Silver','In_Progress',SYSUTCDATETIME())",
+											"value": "insert into ctrl.audit_log (adf_run_id, table_id, stage, status, start_time) \nVALUES('@{pipeline().parameters.adf_run_id}',@{item().table_id},'Source_To_Silver','In_Progress',SYSUTCDATETIME())",
 											"type": "Expression"
 										}
 									}
