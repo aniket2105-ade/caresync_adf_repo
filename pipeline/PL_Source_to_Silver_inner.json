@@ -51,7 +51,14 @@
 			{
 				"name": "Source to landing ingestion",
 				"type": "Copy",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Check Load type",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -64,7 +71,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from public.@{activity('Read table Details').output.firstRow.source_table_name}",
+							"value": "select * from public.@{activity('Read table Details').output.firstRow.source_table_name}\n@{\n    if(equals(activity('Read table Details').output.firstRow.load_type, 'Full'), '',\n    concat('where' ,activity('Read table Details').output.firstRow.watermark_column, '>', '''',variables('watermark_value'),'''')\n    )\n}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
